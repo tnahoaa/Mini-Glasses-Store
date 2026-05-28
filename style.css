@@ -13,7 +13,6 @@ body {
     min-height: 100vh;
 }
 
-/* ====== HEADER ====== */
 header {
     background: linear-gradient(135deg, #1a252f 0%, #2c3e50 60%, #34495e 100%);
     color: white;
@@ -57,7 +56,6 @@ header h1 span {
 
 .cart-btn .icon { font-size: 1.1rem; }
 
-/* ====== FILTER BAR ====== */
 .filter-bar {
     background: white;
     padding: 12px 5%;
@@ -103,7 +101,6 @@ header h1 span {
     font-weight: 600;
 }
 
-/* ====== MAIN LAYOUT ====== */
 .main-container {
     display: flex;
     flex: 1;
@@ -112,7 +109,6 @@ header h1 span {
     align-items: flex-start;
 }
 
-/* ====== PRODUCT GRID ====== */
 .products {
     flex: 3;
     display: grid;
@@ -215,7 +211,6 @@ header h1 span {
     background: #27ae60;
 }
 
-/* ====== CART SIDEBAR ====== */
 .cart-sidebar {
     flex: 0 0 320px;
     background: white;
@@ -348,7 +343,6 @@ header h1 span {
     color: #2c3e50;
 }
 
-/* ====== CART FOOTER ====== */
 .cart-footer {
     padding: 16px 20px;
     border-top: 1.5px solid #f0f0f0;
@@ -391,7 +385,6 @@ header h1 span {
     transform: scale(1.01);
 }
 
-/* ====== TOAST ====== */
 .toast {
     position: fixed;
     bottom: 28px;
@@ -415,7 +408,6 @@ header h1 span {
     transform: translateX(-50%) translateY(0);
 }
 
-/* ====== RESPONSIVE ====== */
 @media (max-width: 900px) {
     .main-container { flex-direction: column; }
     .cart-sidebar {

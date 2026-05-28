@@ -17,7 +17,6 @@ let products = [];
 let cart = [];
 let activeFilter = 'all';
 
-/* ── Tiện ích ── */
 const fmt = (n) => new Intl.NumberFormat('vi-VN').format(n) + ' đ';
 
 function showToast(msg) {
@@ -34,7 +33,6 @@ function showToast(msg) {
     t._timer = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
-/* ── Filter ── */
 function setFilter(cat) {
     activeFilter = cat;
     document.querySelectorAll('.filter-btn').forEach(b =>
@@ -43,7 +41,6 @@ function setFilter(cat) {
     renderProducts();
 }
 
-/* ── Render sản phẩm ── */
 function renderProducts() {
     const list = activeFilter === 'all'
         ? products
@@ -70,7 +67,6 @@ function renderProducts() {
     `).join('');
 }
 
-/* ── Render bộ lọc ── */
 function renderFilters() {
     const cats = ['all', ...new Set(products.map(p => p.category))];
     const bar = document.getElementById('filter-bar');
@@ -84,7 +80,6 @@ function renderFilters() {
     `).join('');
 }
 
-/* ── Thêm vào giỏ ── */
 function addToCart(productId) {
     const product = products.find(p => p.id === productId);
     if (!product) return;
@@ -96,7 +91,6 @@ function addToCart(productId) {
         cart.push({ ...product, quantity: 1 });
     }
 
-    /* Hiệu ứng nút */
     const btn = document.getElementById(`btn-${productId}`);
     if (btn) {
         btn.classList.add('added');
@@ -111,7 +105,6 @@ function addToCart(productId) {
     renderCart();
 }
 
-/* ── Thay đổi số lượng ── */
 function changeQty(productId, delta) {
     const item = cart.find(i => i.id === productId);
     if (!item) return;
@@ -122,7 +115,6 @@ function changeQty(productId, delta) {
     renderCart();
 }
 
-/* ── Xóa toàn bộ giỏ ── */
 function clearCart() {
     if (cart.length === 0) return;
     if (!confirm('Bạn có chắc muốn xóa toàn bộ giỏ hàng?')) return;
@@ -130,7 +122,6 @@ function clearCart() {
     renderCart();
 }
 
-/* ── Render giỏ hàng ── */
 function renderCart() {
     const container  = document.getElementById('cart-items');
     const footer     = document.getElementById('cart-footer');
@@ -169,7 +160,6 @@ function renderCart() {
     if (footer)   footer.style.display = 'block';
 }
 
-/* ── Thanh toán ── */
 function checkout() {
     if (cart.length === 0) return;
     const totalPrice = cart.reduce((s, i) => s + i.price * i.quantity, 0);
@@ -179,7 +169,6 @@ function checkout() {
     renderCart();
 }
 
-/* ── Load dữ liệu ── */
 function loadProducts() {
     fetch('./products.json')
         .then(res => {
